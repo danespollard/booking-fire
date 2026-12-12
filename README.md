@@ -81,6 +81,8 @@ bin/kamal setup
 bin/kamal deploy
 ```
 
+See the [self-hosting guide](docs/self-hosting.md) for PostgreSQL setup, persistent storage, backups, and upgrades.
+
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md) for where Booking Fire is headed. Highlights:

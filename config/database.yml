@@ -84,6 +84,7 @@ production:
     database: booking_fire_production
     username: booking_fire
     password: <%= ENV["BOOKING_FIRE_DATABASE_PASSWORD"] %>
+    host: <%= ENV["DB_HOST"] %>
   cache:
     <<: *primary_production
     database: booking_fire_production_cache
