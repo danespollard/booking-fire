@@ -33,4 +33,22 @@ class OpeningsRangeTest < ApplicationSystemTestCase
     assert_field "From", with: Date.current.iso8601
     assert_field "To", with: (Date.current + 29).iso8601
   end
+
+  test "sharing sends the openings message to the native share sheet" do
+    page.execute_script(<<~JAVASCRIPT)
+      Object.defineProperty(navigator, "share", {
+        configurable: true,
+        value: ({ text }) => {
+          window.sharedOpeningsMessage = text
+          return Promise.resolve()
+        }
+      })
+      document.querySelector('[data-clipboard-target="shareButton"]').hidden = false
+    JAVASCRIPT
+
+    click_on "Share"
+
+    message = page.evaluate_script('document.querySelector("[data-clipboard-target=\'source\']").textContent')
+    assert_equal message, page.evaluate_script("window.sharedOpeningsMessage")
+  end
 end

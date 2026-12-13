@@ -41,6 +41,7 @@
         <div data-tabs-target="panel" <%= i > 0 ? "hidden" : "" %>>
           <div data-controller="clipboard">
             <pre class="bg-amber-50 rounded-lg p-4 text-sm text-amber-900 mb-4 whitespace-pre-wrap" data-clipboard-target="source"><%= render_template(template.body, dates.begin, dates.end) %></pre>
+            <button type="button" data-action="click->clipboard#share" data-clipboard-target="shareButton" class="mr-2 px-4 py-2 text-sm font-medium text-white bg-amber-600 rounded-lg hover:bg-amber-500 cursor-pointer transition-colors" hidden>Share</button>
             <button data-action="click->clipboard#copy" data-clipboard-target="button" class="px-4 py-2 text-sm font-medium text-white bg-amber-600 rounded-lg hover:bg-amber-500 cursor-pointer transition-colors">Copy</button>
           </div>
         </div>
